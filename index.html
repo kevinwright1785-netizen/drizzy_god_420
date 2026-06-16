@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Drake — MC Guide · S&amp;K Canmore 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --font-ui:"Inter Tight",-apple-system,sans-serif;
+  --font-display:"Newsreader",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --bg:#FAFAF7;--bg-elev:#FFFFFF;--bg-sunken:#F2F1EC;--bg-hover:#EFEEE8;
+  --border:#E4E2D9;--border-strong:#D2CFC2;
+  --text:#1A1C1B;--text-2:#4A4E4C;--text-3:#7E827F;--text-4:#A8ACA8;
+  --sage:#4A7C59;--sage-2:#5E9470;--sage-soft:#E6EFE9;--sage-ink:#FFFFFF;--sage-border:rgba(74,124,89,0.22);
+  --gold:#9A6F2E;--gold-2:#B8893C;--gold-soft:#F5EDD8;--gold-ink:#FFFFFF;--gold-border:rgba(154,111,46,0.22);--gold-text:#7A5A22;
+  --rust:#B5502C;--rust-soft:#F6E3DA;--rust-border:rgba(181,80,44,0.24);--rust-text:#8F3D20;
+  --shadow-sm:0 1px 2px rgba(20,20,20,0.04),0 1px 1px rgba(20,20,20,0.03);
+  --shadow-md:0 6px 24px -8px rgba(20,20,20,0.08),0 2px 6px rgba(20,20,20,0.04);
+  --radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-full:999px;
+  --transition:150ms cubic-bezier(0.4,0,0.2,1);
+  --spring:280ms cubic-bezier(0.34,1.56,0.64,1);
+}
+[data-theme="dark"]{
+  --bg:#0E1413;--bg-elev:#161D1C;--bg-sunken:#0A0F0F;--bg-hover:#1C2424;
+  --border:#232C2B;--border-strong:#2E3938;
+  --text:#EDEFEC;--text-2:#B7BEBA;--text-3:#7C857F;--text-4:#555D58;
+  --sage:#72B88A;--sage-2:#8ECDA4;--sage-soft:#0E2218;--sage-ink:#07190F;--sage-border:rgba(114,184,138,0.22);
+  --gold:#D4A86A;--gold-2:#E8C07E;--gold-soft:#241808;--gold-ink:#150E02;--gold-border:rgba(212,168,106,0.22);--gold-text:#E8C07E;
+  --rust:#E08A5F;--rust-soft:#2A1409;--rust-border:rgba(224,138,95,0.28);--rust-text:#E08A5F;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:0 6px 24px rgba(0,0,0,0.4),0 2px 6px rgba(0,0,0,0.3);
+}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;transition:background .25s,color .25s;}
+.mono{font-family:var(--font-mono);font-feature-settings:"tnum";}
+
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.stagger{opacity:0;animation:up .5s ease forwards}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:400;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(250,250,247,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .25s,border-color .25s,box-shadow .3s;}
+.topbar.scrolled{box-shadow:0 1px 0 var(--border),0 4px 20px rgba(0,0,0,0.06);}
+[data-theme="dark"] .topbar{background:rgba(14,20,19,0.94);}
+.topbar-logo{font-family:var(--font-display);font-size:16px;color:var(--text);letter-spacing:-.01em;display:flex;align-items:center;gap:5px;}
+.topbar-logo-amp{color:var(--gold);font-style:italic;margin:0 1px;}
+.topbar-logo-sub{font-size:11px;font-family:var(--font-ui);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);border-left:1px solid var(--border);padding-left:10px;margin-left:4px;}
+.topbar-right{display:flex;align-items:center;gap:6px;}
+.icon-btn{width:32px;height:32px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--text-3);transition:background var(--transition),color var(--transition);}
+.icon-btn:hover{background:var(--bg-sunken);color:var(--text);}
+.icon-btn svg{width:15px;height:15px;flex-shrink:0;}
+.icon-sun{display:block;}.icon-moon{display:none;}
+[data-theme="dark"] .icon-sun{display:none;}[data-theme="dark"] .icon-moon{display:block;}
+.pdf-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.03em;color:var(--text-3);border:1px solid var(--border);border-radius:var(--radius-full);padding:5px 11px;transition:all var(--transition);}
+.pdf-btn:hover{border-color:var(--border-strong);color:var(--text);background:var(--bg-sunken);}
+.pdf-btn svg{width:13px;height:13px;}
+
+.wrap{max-width:600px;margin:0 auto;width:100%;}
+
+/* HERO */
+.hero{padding:34px 16px 26px;border-bottom:1px solid var(--border);position:relative;}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:16px;opacity:0;animation:up .5s ease .05s forwards;}
+.hero-kicker-dot{width:5px;height:5px;border-radius:50%;background:var(--sage);animation:pulse 2.6s ease infinite;}
+.hero-main{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;opacity:0;animation:up .55s ease .1s forwards;}
+.hero-headline{font-family:var(--font-display);font-size:clamp(46px,11vw,68px);font-weight:300;line-height:.9;letter-spacing:-.03em;color:var(--text);}
+.hero-headline em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:12px;color:var(--text-3);letter-spacing:.02em;margin-top:12px;font-weight:400;}
+.hero-stat{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-bottom:3px;}
+.hero-stat-val{font-family:var(--font-display);font-size:30px;font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--sage);}
+.hero-stat-lbl{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-4);}
+
+/* CONTENT */
+.content{padding:22px 16px 60px;}
+.section{margin-bottom:26px;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
+.section-title{font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-.02em;color:var(--text);}
+.section-note{font-size:11px;color:var(--text-3);}
+.section-sub{font-size:12px;color:var(--text-3);margin:-4px 0 12px;line-height:1.5;}
+
+/* GOLDEN RULE CALLOUT */
+.rule{background:var(--gold-soft);border:1px solid var(--gold-border);border-left:3px solid var(--gold);border-radius:var(--radius-md);padding:15px 16px;}
+.rule-eyebrow{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin-bottom:7px;}
+[data-theme="dark"] .rule-eyebrow{color:var(--gold);}
+.rule-body{font-size:13.5px;color:var(--text);line-height:1.55;}
+.rule-body strong{font-weight:600;}
+
+/* KEY DETAILS CARD */
+.kcard{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elev);box-shadow:var(--shadow-sm);overflow:hidden;}
+.krow{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);}
+.krow:last-child{border-bottom:none;}
+.klabel{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-4);min-width:84px;flex-shrink:0;padding-top:2px;}
+.kval{font-size:13px;color:var(--text);line-height:1.5;}
+.kval strong{font-weight:600;}
+.kval .em{color:var(--gold-text);font-style:italic;}
+[data-theme="dark"] .kval .em{color:var(--gold);}
+
+/* CHECKABLE LIST (matches app .activity) */
+.clist{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elev);box-shadow:var(--shadow-sm);overflow:hidden;}
+.citem{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent;}
+.citem:last-child{border-bottom:none;}
+.citem:hover{background:var(--bg-hover);}
+.citem.checked{opacity:.45;}
+.cb{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border-strong);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .3s cubic-bezier(0.34,1.56,0.64,1);}
+.citem:hover .cb{border-color:var(--sage);}
+.citem.checked .cb{background:var(--sage);border-color:var(--sage);transform:scale(1.12);}
+.cb svg{width:11px;height:11px;color:var(--sage-ink);opacity:0;transform:scale(0);transition:opacity .15s,transform .25s cubic-bezier(0.34,1.56,0.64,1);}
+.citem.checked .cb svg{opacity:1;transform:scale(1);}
+.citem-body{flex:1;min-width:0;}
+.citem-time{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:2px;}
+.citem-name{font-size:13.5px;font-weight:500;color:var(--text);transition:color .2s;}
+.citem.checked .citem-name{text-decoration:line-through;color:var(--text-4);}
+.citem-detail{font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.55;}
+.citem-detail strong{color:var(--text-2);font-weight:600;}
+.citem-detail .em{font-style:italic;color:var(--gold-text);}
+[data-theme="dark"] .citem-detail .em{color:var(--gold);}
+.mh-badge{display:inline-block;background:var(--rust-soft);color:var(--rust-text);border:1px solid var(--rust-border);font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:var(--radius-full);margin-left:6px;vertical-align:middle;white-space:nowrap;}
+[data-theme="dark"] .mh-badge{color:var(--rust);}
+
+/* progress */
+.cprogress{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-3);}
+.cprogress .mono{color:var(--sage);font-weight:500;}
+.reset-btn{font-size:11px;color:var(--text-4);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 10px;transition:all var(--transition);}
+.reset-btn:hover{color:var(--text-2);border-color:var(--border-strong);background:var(--bg-sunken);}
+
+/* TIMELINE (reference, non-checkable) */
+.tl{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elev);box-shadow:var(--shadow-sm);overflow:hidden;}
+.tlrow{display:flex;align-items:center;gap:12px;padding:9px 15px;border-bottom:1px solid var(--border);}
+.tlrow:last-child{border-bottom:none;}
+.tlrow.mine{background:var(--sage-soft);}
+[data-theme="dark"] .tlrow.mine{background:rgba(114,184,138,0.07);}
+.tltime{font-family:var(--font-mono);font-size:11px;color:var(--text-3);min-width:62px;flex-shrink:0;letter-spacing:-.02em;}
+.tlrow.mine .tltime{color:var(--sage);font-weight:500;}
+.tlname{flex:1;font-size:12.5px;color:var(--text-2);min-width:0;}
+.tlrow.mine .tlname{color:var(--text);font-weight:500;}
+.tltag{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-4);flex-shrink:0;}
+.tlrow.mine .tltag{color:var(--sage);}
+.tldot{width:6px;height:6px;border-radius:50%;background:var(--border-strong);flex-shrink:0;}
+.tlrow.mine .tldot{background:var(--sage);}
+
+/* STATUS CARD */
+.status{border:1px solid var(--border);border-left:3px solid var(--sage-2);border-radius:var(--radius-md);background:var(--bg-elev);padding:14px 16px;box-shadow:var(--shadow-sm);}
+.status-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+.status-label .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.6s ease infinite;}
+.status-body{font-size:12.5px;color:var(--text-2);line-height:1.55;}
+.status-body .em{font-style:italic;color:var(--text-3);}
+
+.footer{text-align:center;padding:24px 16px 40px;border-top:1px solid var(--border);}
+.footer-mark{font-family:var(--font-display);font-size:15px;color:var(--text-4);}
+.footer-mark .amp{color:var(--gold);font-style:italic;}
+.footer-sub{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-4);margin-top:6px;}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+/* PRINT */
+@media print{
+  .topbar,.pdf-btn,.icon-btn,.reset-btn,.hero-stat{display:none!important;}
+  body{background:#fff;color:#000;font-size:11pt;}
+  .citem,.tlrow,.kcard,.clist,.tl,.rule,.status{break-inside:avoid;}
+  .citem.checked{opacity:1;}
+  .hero{padding-top:8px;border-bottom:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-logo">
+    S<span class="topbar-logo-amp">&amp;</span>K
+    <span class="topbar-logo-sub">MC Guide</span>
+  </div>
+  <div class="topbar-right">
+    <a class="pdf-btn" href="Drake_MC_Run_of_Show.pdf" target="_blank" rel="noopener" title="Open the printable PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      PDF
+    </a>
+    <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-kicker"><span class="hero-kicker-dot"></span>For Drake · Master of Ceremonies</div>
+    <div class="hero-main">
+      <div>
+        <h1 class="hero-headline">Run of <em>Show</em></h1>
+        <div class="hero-sub">S&amp;K Wedding · Cornerstone Theatre · July 13, 2026</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">5</span>
+        <span class="hero-stat-lbl">Your cues</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="content">
+
+    <!-- GOLDEN RULE -->
+    <section class="section stagger" style="animation-delay:.12s">
+      <div class="rule">
+        <div class="rule-eyebrow">The one golden rule</div>
+        <div class="rule-body"><strong>Speak to Melanie (the Event Manager) before you step up to the mic — every time.</strong> Her guide stresses that staying in close communication with her through the evening is the key to a smooth night. She's your point person whenever you're unsure.</div>
+      </div>
+    </section>
+
+    <!-- KEY DETAILS -->
+    <section class="section stagger" style="animation-delay:.16s">
+      <div class="section-head"><h2 class="section-title">Key details</h2><span class="section-note">Already settled</span></div>
+      <div class="kcard">
+        <div class="krow">
+          <div class="klabel">Entrance</div>
+          <div class="kval">No wedding party — <strong>just Kevin &amp; Sabrina</strong>. Announce them as <strong>"Mr. &amp; Mrs. Wright."</strong></div>
+        </div>
+        <div class="krow">
+          <div class="klabel">Speakers</div>
+          <div class="kval"><strong>Cristian</strong> (Man of Honor), then <strong>Shawn</strong> (Best Man). <span class="em">Man</span> of Honor, not Maid.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOBS -->
+    <section class="section stagger" style="animation-delay:.2s">
+      <div class="section-head">
+        <h2 class="section-title">Your jobs tonight</h2>
+        <div class="cprogress"><span class="mono" id="jobsCount">0/5</span> done</div>
+      </div>
+      <p class="section-sub">Five moments — that's the whole night. Tap a circle to check one off as you go. Everything else, you're a guest.</p>
+      <div class="clist" id="jobsList"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button class="reset-btn" onclick="resetList('jobs')">Reset</button>
+      </div>
+    </section>
+
+    <!-- FULL SCHEDULE -->
+    <section class="section stagger" style="animation-delay:.24s">
+      <div class="section-head"><h2 class="section-title">Full night schedule</h2><span class="section-note">Green = your cue</span></div>
+      <div class="tl" id="schedule"></div>
+    </section>
+
+    <!-- HOUSEKEEPING -->
+    <section class="section stagger" style="animation-delay:.28s">
+      <div class="section-head">
+        <h2 class="section-title">Housekeeping</h2>
+        <div class="cprogress"><span class="mono" id="hkCount">0/8</span> said</div>
+      </div>
+      <p class="section-sub">Your 7:20 moment. Say it your own way — no need to read it out. The <span class="mh-badge" style="margin-left:0">must hit</span> ones are what the venue actually needs said; the rest are flexible. A natural opener: <em>"Before we eat, a few quick housekeeping things…"</em></p>
+      <div class="clist" id="hkList"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+        <button class="reset-btn" onclick="resetList('hk')">Reset</button>
+      </div>
+    </section>
+
+    <!-- OPEN QUESTION -->
+    <section class="section stagger" style="animation-delay:.32s">
+      <div class="section-head"><h2 class="section-title">One thing pending</h2></div>
+      <div class="status">
+        <div class="status-label"><span class="dot"></span>Dinner sequencing</div>
+        <div class="status-body">Kevin has emailed Melanie asking whether her staff can handle sending the tables to the buffet — Drake still makes the "dinner's served" announcement. <span class="em">Awaiting her reply.</span> If yes, Drake's free to sit with his table for the whole dinner.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-mark">S<span class="amp">&amp;</span>K</div>
+    <div class="footer-sub">Canmore 2026 · July 13</div>
+  </footer>
+</div>
+
+<script>
+function toggleTheme(){
+  const h=document.documentElement;
+  const next=h.getAttribute('data-theme')==='dark'?'light':'dark';
+  h.setAttribute('data-theme',next);
+  try{localStorage.setItem('sk_mc_theme',next);}catch(e){}
+}
+(function(){try{const t=localStorage.getItem('sk_mc_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('topbar').classList.toggle('scrolled',window.scrollY>4);
+});
+
+const CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+const jobs=[
+  {id:'j1',time:'6:20 pm',name:'Arrive &amp; meet Melanie',detail:'She walks you through the timeline. <strong>Ask the dinner-sequencing question</strong> while you\'re with her.'},
+  {id:'j2',time:'7:15 pm',name:'Announce the Grand Entrance',detail:'Confirm with Melanie first (she sets lighting + photographers). Then announce <strong>Kevin &amp; Sabrina</strong> as <strong>"Mr. &amp; Mrs. Wright."</strong> They go into their first dance, then you invite the <strong>father/daughter</strong> up.'},
+  {id:'j3',time:'7:20 pm',name:'Intro + housekeeping',detail:'Your main talking moment (~2–3 min). Welcome everyone, introduce the couple, then cover the housekeeping points below.'},
+  {id:'j4',time:'7:30 pm',name:'Announce dinner',detail:'<strong>Only after</strong> Melanie gives the go-ahead. Staff should handle sending tables to the buffet <span class="em">(pending her reply)</span>.'},
+  {id:'j5',time:'8:45 pm',name:'Introduce the speeches',detail:'Two speakers, in order: <strong>Cristian</strong> (Man of Honor), then <strong>Shawn</strong> (Best Man). Check with Melanie first.'}
+];
+
+const schedule=[
+  {time:'6:20',name:'Arrive, meet Melanie',mine:true,tag:'Meet'},
+  {time:'6:30',name:'Doors &amp; bar open',mine:false},
+  {time:'7:10',name:'Couple arrives',mine:false},
+  {time:'7:15',name:'Grand Entrance → first dance → father/daughter',mine:true,tag:'Announce'},
+  {time:'7:20',name:'Intro + housekeeping',mine:true,tag:'Speak'},
+  {time:'7:30',name:'Dinner',mine:true,tag:'Announce'},
+  {time:'8:30',name:'Break',mine:false},
+  {time:'8:45',name:'Speeches — Cristian &amp; Shawn',mine:true,tag:'Introduce'},
+  {time:'9:15',name:'Break',mine:false},
+  {time:'9:30',name:'Dance floor opens',mine:false},
+  {time:'9:45',name:'Cake cutting (off to the side)',mine:false},
+  {time:'10:30',name:'Late-night snack',mine:false,tag:'DJ'},
+  {time:'1:30',name:'Last call',mine:false},
+  {time:'1:45',name:'Bar closes',mine:false},
+  {time:'2:00',name:'Venue closes',mine:false}
+];
+
+const hk=[
+  {id:'h1',name:'Fire exits — sides &amp; back of the room',must:'safety'},
+  {id:'h2',name:'No outside alcohol; drinks stay inside (liquor license)',must:'license'},
+  {id:'h3',name:'Last call 1:30, bar closes 1:45',must:'time'},
+  {id:'h4',name:'The bar is open — drinks are on Kevin &amp; Sabrina'},
+  {id:'h5',name:'Water, coffee &amp; tea at the back'},
+  {id:'h6',name:'Bathrooms in the foyer'},
+  {id:'h7',name:'Song requests: sheets by the DJ stairs, drop in the basket (loft off-limits)'},
+  {id:'h8',name:'Dietary restriction on your RSVP? Tell a Cornerstone staffer at the buffet'}
+];
+
+function loadState(key){try{return JSON.parse(localStorage.getItem('sk_mc_'+key)||'{}');}catch(e){return {};}}
+function saveState(key,obj){try{localStorage.setItem('sk_mc_'+key,JSON.stringify(obj));}catch(e){}}
+
+const jobsState=loadState('jobs');
+const hkState=loadState('hk');
+
+function renderJobs(){
+  const el=document.getElementById('jobsList');
+  el.innerHTML=jobs.map(j=>`
+    <div class="citem ${jobsState[j.id]?'checked':''}" onclick="toggle('jobs','${j.id}')">
+      <div class="cb">${CHECK_SVG}</div>
+      <div class="citem-body">
+        <div class="citem-time">${j.time}</div>
+        <div class="citem-name">${j.name}</div>
+        <div class="citem-detail">${j.detail}</div>
+      </div>
+    </div>`).join('');
+  updateCount('jobs');
+}
+function renderHk(){
+  const el=document.getElementById('hkList');
+  el.innerHTML=hk.map(h=>`
+    <div class="citem ${hkState[h.id]?'checked':''}" onclick="toggle('hk','${h.id}')">
+      <div class="cb">${CHECK_SVG}</div>
+      <div class="citem-body">
+        <div class="citem-name">${h.name}${h.must?`<span class="mh-badge">must hit</span>`:''}</div>
+      </div>
+    </div>`).join('');
+  updateCount('hk');
+}
+function renderSchedule(){
+  const el=document.getElementById('schedule');
+  el.innerHTML=schedule.map(s=>`
+    <div class="tlrow ${s.mine?'mine':''}">
+      <span class="tltime">${s.time}</span>
+      <span class="tldot"></span>
+      <span class="tlname">${s.name}</span>
+      <span class="tltag">${s.mine?(s.tag||'You'):(s.tag||'—')}</span>
+    </div>`).join('');
+}
+function toggle(list,id){
+  const state=list==='jobs'?jobsState:hkState;
+  state[id]=!state[id];
+  saveState(list,state);
+  list==='jobs'?renderJobs():renderHk();
+}
+function updateCount(list){
+  const state=list==='jobs'?jobsState:hkState;
+  const items=list==='jobs'?jobs:hk;
+  const done=items.filter(i=>state[i.id]).length;
+  document.getElementById(list==='jobs'?'jobsCount':'hkCount').textContent=done+'/'+items.length;
+}
+function resetList(list){
+  const state=list==='jobs'?jobsState:hkState;
+  Object.keys(state).forEach(k=>delete state[k]);
+  saveState(list,state);
+  list==='jobs'?renderJobs():renderHk();
+}
+
+renderJobs();renderHk();renderSchedule();
+</script>
+</body>
+</html>
