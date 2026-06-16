@@ -21,12 +21,10 @@ a{text-decoration:none;color:inherit}
   --text:#1A1C1B;--text-2:#4A4E4C;--text-3:#7E827F;--text-4:#A8ACA8;
   --sage:#4A7C59;--sage-2:#5E9470;--sage-soft:#E6EFE9;--sage-ink:#FFFFFF;--sage-border:rgba(74,124,89,0.22);
   --gold:#9A6F2E;--gold-2:#B8893C;--gold-soft:#F5EDD8;--gold-ink:#FFFFFF;--gold-border:rgba(154,111,46,0.22);--gold-text:#7A5A22;
-  --rust:#B5502C;--rust-soft:#F6E3DA;--rust-border:rgba(181,80,44,0.24);--rust-text:#8F3D20;
   --shadow-sm:0 1px 2px rgba(20,20,20,0.04),0 1px 1px rgba(20,20,20,0.03);
   --shadow-md:0 6px 24px -8px rgba(20,20,20,0.08),0 2px 6px rgba(20,20,20,0.04);
   --radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-full:999px;
   --transition:150ms cubic-bezier(0.4,0,0.2,1);
-  --spring:280ms cubic-bezier(0.34,1.56,0.64,1);
 }
 [data-theme="dark"]{
   --bg:#0E1413;--bg-elev:#161D1C;--bg-sunken:#0A0F0F;--bg-hover:#1C2424;
@@ -34,7 +32,6 @@ a{text-decoration:none;color:inherit}
   --text:#EDEFEC;--text-2:#B7BEBA;--text-3:#7C857F;--text-4:#555D58;
   --sage:#72B88A;--sage-2:#8ECDA4;--sage-soft:#0E2218;--sage-ink:#07190F;--sage-border:rgba(114,184,138,0.22);
   --gold:#D4A86A;--gold-2:#E8C07E;--gold-soft:#241808;--gold-ink:#150E02;--gold-border:rgba(212,168,106,0.22);--gold-text:#E8C07E;
-  --rust:#E08A5F;--rust-soft:#2A1409;--rust-border:rgba(224,138,95,0.28);--rust-text:#E08A5F;
   --shadow-sm:0 1px 2px rgba(0,0,0,0.3);
   --shadow-md:0 6px 24px rgba(0,0,0,0.4),0 2px 6px rgba(0,0,0,0.3);
 }
@@ -43,6 +40,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
 
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.65)}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bodyReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .stagger{opacity:0;animation:up .5s ease forwards}
 
 /* TOPBAR */
@@ -65,33 +63,45 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
 .wrap{max-width:600px;margin:0 auto;width:100%;}
 
 /* HERO */
-.hero{padding:34px 16px 26px;border-bottom:1px solid var(--border);position:relative;}
-.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:16px;opacity:0;animation:up .5s ease .05s forwards;}
+.hero{padding:30px 16px 22px;border-bottom:1px solid var(--border);position:relative;}
+.hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:15px;opacity:0;animation:up .5s ease .05s forwards;}
 .hero-kicker-dot{width:5px;height:5px;border-radius:50%;background:var(--sage);animation:pulse 2.6s ease infinite;}
 .hero-main{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;opacity:0;animation:up .55s ease .1s forwards;}
-.hero-headline{font-family:var(--font-display);font-size:clamp(46px,11vw,68px);font-weight:300;line-height:.9;letter-spacing:-.03em;color:var(--text);}
+.hero-headline{font-family:var(--font-display);font-size:clamp(44px,11vw,64px);font-weight:300;line-height:.9;letter-spacing:-.03em;color:var(--text);}
 .hero-headline em{font-style:italic;color:var(--gold);}
-.hero-sub{font-size:12px;color:var(--text-3);letter-spacing:.02em;margin-top:12px;font-weight:400;}
+.hero-sub{font-size:12px;color:var(--text-3);letter-spacing:.02em;margin-top:11px;font-weight:400;}
 .hero-stat{display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding-bottom:3px;}
 .hero-stat-val{font-family:var(--font-display);font-size:30px;font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--sage);}
 .hero-stat-lbl{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-4);}
 
-/* CONTENT */
-.content{padding:22px 16px 60px;}
-.section{margin-bottom:26px;}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
-.section-title{font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-.02em;color:var(--text);}
-.section-note{font-size:11px;color:var(--text-3);}
-.section-sub{font-size:12px;color:var(--text-3);margin:-4px 0 12px;line-height:1.5;}
+/* TAB NAV */
+.tabnav{display:flex;border-bottom:1px solid var(--border);background:var(--bg);transition:background .25s;position:sticky;top:52px;z-index:300;}
+.tabnav-wrap{display:flex;max-width:600px;margin:0 auto;width:100%;}
+.tabnav-btn{flex:1 1 0;padding:0 16px;height:44px;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--text-3);border-bottom:2px solid transparent;transition:color .2s;white-space:nowrap;position:relative;}
+.tabnav-btn::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--sage);transform:scaleX(0);transform-origin:center;transition:transform .25s cubic-bezier(0.34,1.56,0.64,1);border-radius:2px 2px 0 0;}
+.tabnav-btn:hover{color:var(--text);}
+.tabnav-btn.active{color:var(--sage);}
+.tabnav-btn.active::after{transform:scaleX(1);}
 
-/* GOLDEN RULE CALLOUT */
+/* CONTENT */
+.tab-content{padding:22px 16px 60px;animation:bodyReveal .25s ease;}
+.section{margin-bottom:26px;}
+.section:last-child{margin-bottom:0;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;gap:12px;}
+.section-title{font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-.02em;color:var(--text);}
+.section-note{font-size:11px;color:var(--text-3);flex-shrink:0;}
+.section-sub{font-size:12px;color:var(--text-3);margin:-4px 0 12px;line-height:1.55;}
+.section-sub em{font-style:italic;color:var(--gold-text);}
+[data-theme="dark"] .section-sub em{color:var(--gold);}
+
+/* GOLDEN RULE */
 .rule{background:var(--gold-soft);border:1px solid var(--gold-border);border-left:3px solid var(--gold);border-radius:var(--radius-md);padding:15px 16px;}
 .rule-eyebrow{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin-bottom:7px;}
 [data-theme="dark"] .rule-eyebrow{color:var(--gold);}
 .rule-body{font-size:13.5px;color:var(--text);line-height:1.55;}
 .rule-body strong{font-weight:600;}
 
-/* KEY DETAILS CARD */
+/* KEY DETAILS */
 .kcard{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elev);box-shadow:var(--shadow-sm);overflow:hidden;}
 .krow{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);}
 .krow:last-child{border-bottom:none;}
@@ -101,7 +111,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
 .kval .em{color:var(--gold-text);font-style:italic;}
 [data-theme="dark"] .kval .em{color:var(--gold);}
 
-/* CHECKABLE LIST (matches app .activity) */
+/* CHECKABLE LIST */
 .clist{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elev);box-shadow:var(--shadow-sm);overflow:hidden;}
 .citem{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent;}
 .citem:last-child{border-bottom:none;}
@@ -120,31 +130,36 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
 .citem-detail strong{color:var(--text-2);font-weight:600;}
 .citem-detail .em{font-style:italic;color:var(--gold-text);}
 [data-theme="dark"] .citem-detail .em{color:var(--gold);}
-.mh-badge{display:inline-block;background:var(--rust-soft);color:var(--rust-text);border:1px solid var(--rust-border);font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:var(--radius-full);margin-left:6px;vertical-align:middle;white-space:nowrap;}
-[data-theme="dark"] .mh-badge{color:var(--rust);}
 
-/* progress */
-.cprogress{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-3);}
+.cprogress{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);}
 .cprogress .mono{color:var(--sage);font-weight:500;}
 .reset-btn{font-size:11px;color:var(--text-4);border:1px solid var(--border);border-radius:var(--radius-full);padding:3px 10px;transition:all var(--transition);}
 .reset-btn:hover{color:var(--text-2);border-color:var(--border-strong);background:var(--bg-sunken);}
 
-/* TIMELINE (reference, non-checkable) */
+/* SCHEDULE TIMELINE */
+.tlhead{font-size:12px;color:var(--text-3);margin-bottom:12px;line-height:1.55;}
+.tlhead .key{display:inline-flex;align-items:center;gap:5px;}
+.tlhead .keydot{width:7px;height:7px;border-radius:50%;background:var(--sage);display:inline-block;}
 .tl{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-elev);box-shadow:var(--shadow-sm);overflow:hidden;}
-.tlrow{display:flex;align-items:center;gap:12px;padding:9px 15px;border-bottom:1px solid var(--border);}
+.tlrow{display:flex;align-items:flex-start;gap:11px;padding:11px 15px;border-bottom:1px solid var(--border);}
 .tlrow:last-child{border-bottom:none;}
 .tlrow.mine{background:var(--sage-soft);}
 [data-theme="dark"] .tlrow.mine{background:rgba(114,184,138,0.07);}
-.tltime{font-family:var(--font-mono);font-size:11px;color:var(--text-3);min-width:62px;flex-shrink:0;letter-spacing:-.02em;}
+.tltime{font-family:var(--font-mono);font-size:11px;color:var(--text-3);min-width:50px;flex-shrink:0;letter-spacing:-.02em;padding-top:1px;}
 .tlrow.mine .tltime{color:var(--sage);font-weight:500;}
-.tlname{flex:1;font-size:12.5px;color:var(--text-2);min-width:0;}
-.tlrow.mine .tlname{color:var(--text);font-weight:500;}
-.tltag{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-4);flex-shrink:0;}
-.tlrow.mine .tltag{color:var(--sage);}
-.tldot{width:6px;height:6px;border-radius:50%;background:var(--border-strong);flex-shrink:0;}
+.tldot{width:6px;height:6px;border-radius:50%;background:var(--border-strong);flex-shrink:0;margin-top:6px;}
 .tlrow.mine .tldot{background:var(--sage);}
+.tlmain{flex:1;min-width:0;}
+.tlname{font-size:12.5px;color:var(--text-2);font-weight:400;}
+.tlrow.mine .tlname{color:var(--text);font-weight:500;}
+.tlnote{font-size:11px;color:var(--text-3);margin-top:3px;line-height:1.5;}
+.tlrow.mine .tlnote{color:var(--text-2);}
+.tlnote .em{font-style:italic;color:var(--gold-text);}
+[data-theme="dark"] .tlnote .em{color:var(--gold);}
+.tltag{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-4);flex-shrink:0;padding-top:2px;}
+.tlrow.mine .tltag{color:var(--sage);}
 
-/* STATUS CARD */
+/* STATUS */
 .status{border:1px solid var(--border);border-left:3px solid var(--sage-2);border-radius:var(--radius-md);background:var(--bg-elev);padding:14px 16px;box-shadow:var(--shadow-sm);}
 .status-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
 .status-label .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.6s ease infinite;}
@@ -158,13 +173,15 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
-/* PRINT */
+/* PRINT — show everything, both tabs */
 @media print{
-  .topbar,.pdf-btn,.icon-btn,.reset-btn,.hero-stat{display:none!important;}
+  .topbar,.tabnav,.pdf-btn,.icon-btn,.reset-btn,.hero-stat{display:none!important;}
+  .tab-content{display:block!important;page-break-before:always;}
+  #tab-schedule{page-break-before:avoid;}
   body{background:#fff;color:#000;font-size:11pt;}
   .citem,.tlrow,.kcard,.clist,.tl,.rule,.status{break-inside:avoid;}
   .citem.checked{opacity:1;}
-  .hero{padding-top:8px;border-bottom:1px solid #ccc;}
+  .hero{padding-top:6px;}
 }
 </style>
 </head>
@@ -201,19 +218,39 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
       </div>
     </div>
   </section>
+</div>
 
-  <div class="content">
+<nav class="tabnav" id="tabnav">
+  <div class="tabnav-wrap">
+    <button class="tabnav-btn active" data-tab="schedule" onclick="switchTab('schedule')">Schedule</button>
+    <button class="tabnav-btn" data-tab="guide" onclick="switchTab('guide')">Your Guide</button>
+  </div>
+</nav>
 
-    <!-- GOLDEN RULE -->
-    <section class="section stagger" style="animation-delay:.12s">
+<div class="wrap">
+
+  <!-- TAB 1: SCHEDULE -->
+  <div class="tab-content" id="tab-schedule">
+    <section class="section">
+      <div class="section-head"><h2 class="section-title">Full night schedule</h2></div>
+      <div class="tlhead">
+        <span class="key"><span class="keydot"></span>Green rows are your cues.</span> Everything else runs itself — the note tells you who's handling it.
+      </div>
+      <div class="tl" id="schedule"></div>
+    </section>
+  </div>
+
+  <!-- TAB 2: GUIDE -->
+  <div class="tab-content" id="tab-guide" style="display:none">
+
+    <section class="section">
       <div class="rule">
         <div class="rule-eyebrow">The one golden rule</div>
         <div class="rule-body"><strong>Speak to Melanie (the Event Manager) before you step up to the mic — every time.</strong> Her guide stresses that staying in close communication with her through the evening is the key to a smooth night. She's your point person whenever you're unsure.</div>
       </div>
     </section>
 
-    <!-- KEY DETAILS -->
-    <section class="section stagger" style="animation-delay:.16s">
+    <section class="section">
       <div class="section-head"><h2 class="section-title">Key details</h2><span class="section-note">Already settled</span></div>
       <div class="kcard">
         <div class="krow">
@@ -227,8 +264,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
       </div>
     </section>
 
-    <!-- JOBS -->
-    <section class="section stagger" style="animation-delay:.2s">
+    <section class="section">
       <div class="section-head">
         <h2 class="section-title">Your jobs tonight</h2>
         <div class="cprogress"><span class="mono" id="jobsCount">0/5</span> done</div>
@@ -240,27 +276,19 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
       </div>
     </section>
 
-    <!-- FULL SCHEDULE -->
-    <section class="section stagger" style="animation-delay:.24s">
-      <div class="section-head"><h2 class="section-title">Full night schedule</h2><span class="section-note">Green = your cue</span></div>
-      <div class="tl" id="schedule"></div>
-    </section>
-
-    <!-- HOUSEKEEPING -->
-    <section class="section stagger" style="animation-delay:.28s">
+    <section class="section">
       <div class="section-head">
         <h2 class="section-title">Housekeeping</h2>
         <div class="cprogress"><span class="mono" id="hkCount">0/8</span> said</div>
       </div>
-      <p class="section-sub">Your 7:20 moment. Say it your own way — no need to read it out. The <span class="mh-badge" style="margin-left:0">must hit</span> ones are what the venue actually needs said; the rest are flexible. A natural opener: <em>"Before we eat, a few quick housekeeping things…"</em></p>
+      <p class="section-sub">Your 7:20 moment. Read through all of these in your own words — no need to recite them. This is the venue's own order. A natural opener: <em>"Before we eat, a few quick housekeeping things…"</em></p>
       <div class="clist" id="hkList"></div>
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
         <button class="reset-btn" onclick="resetList('hk')">Reset</button>
       </div>
     </section>
 
-    <!-- OPEN QUESTION -->
-    <section class="section stagger" style="animation-delay:.32s">
+    <section class="section">
       <div class="section-head"><h2 class="section-title">One thing pending</h2></div>
       <div class="status">
         <div class="status-label"><span class="dot"></span>Dinner sequencing</div>
@@ -289,41 +317,47 @@ window.addEventListener('scroll',()=>{
   document.getElementById('topbar').classList.toggle('scrolled',window.scrollY>4);
 });
 
+function switchTab(tab){
+  document.querySelectorAll('.tabnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  document.getElementById('tab-schedule').style.display=tab==='schedule'?'block':'none';
+  document.getElementById('tab-guide').style.display=tab==='guide'?'block':'none';
+}
+
 const CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
 const jobs=[
-  {id:'j1',time:'6:20 pm',name:'Arrive &amp; meet Melanie',detail:'She walks you through the timeline. <strong>Ask the dinner-sequencing question</strong> while you\'re with her.'},
-  {id:'j2',time:'7:15 pm',name:'Announce the Grand Entrance',detail:'Confirm with Melanie first (she sets lighting + photographers). Then announce <strong>Kevin &amp; Sabrina</strong> as <strong>"Mr. &amp; Mrs. Wright."</strong> They go into their first dance, then you invite the <strong>father/daughter</strong> up.'},
-  {id:'j3',time:'7:20 pm',name:'Intro + housekeeping',detail:'Your main talking moment (~2–3 min). Welcome everyone, introduce the couple, then cover the housekeeping points below.'},
-  {id:'j4',time:'7:30 pm',name:'Announce dinner',detail:'<strong>Only after</strong> Melanie gives the go-ahead. Staff should handle sending tables to the buffet <span class="em">(pending her reply)</span>.'},
+  {id:'j1',time:'6:20 pm',name:'Arrive &amp; meet Melanie',detail:'She and the wedding coordinator walk you through the timeline. <strong>Ask the dinner-sequencing question</strong> while you\'re with her.'},
+  {id:'j2',time:'7:15 pm',name:'Announce the Grand Entrance',detail:'<strong>Confirm with Melanie first</strong> — she sets the dancefloor lighting and alerts the photographers. Then announce <strong>Kevin &amp; Sabrina</strong> as <strong>"Mr. &amp; Mrs. Wright"</strong> (no wedding party — just them). They go straight into their first dance. <strong>Stay at the podium afterward</strong> and invite the <strong>father/daughter</strong> up for their dance.'},
+  {id:'j3',time:'7:20 pm',name:'Intro + housekeeping',detail:'Your main talking moment (~2–3 min). Welcome everyone, introduce the couple, then read through the housekeeping points below in your own words.'},
+  {id:'j4',time:'7:30 pm',name:'Announce dinner',detail:'<strong>Only after</strong> Melanie gives the go-ahead. Staff should handle sending tables to the buffet <span class="em">(pending her reply)</span> — so you announce dinner\'s served and then sit down.'},
   {id:'j5',time:'8:45 pm',name:'Introduce the speeches',detail:'Two speakers, in order: <strong>Cristian</strong> (Man of Honor), then <strong>Shawn</strong> (Best Man). Check with Melanie first.'}
 ];
 
 const schedule=[
-  {time:'6:20',name:'Arrive, meet Melanie',mine:true,tag:'Meet'},
-  {time:'6:30',name:'Doors &amp; bar open',mine:false},
-  {time:'7:10',name:'Couple arrives',mine:false},
-  {time:'7:15',name:'Grand Entrance → first dance → father/daughter',mine:true,tag:'Announce'},
-  {time:'7:20',name:'Intro + housekeeping',mine:true,tag:'Speak'},
-  {time:'7:30',name:'Dinner',mine:true,tag:'Announce'},
-  {time:'8:30',name:'Break',mine:false},
-  {time:'8:45',name:'Speeches — Cristian &amp; Shawn',mine:true,tag:'Introduce'},
-  {time:'9:15',name:'Break',mine:false},
-  {time:'9:30',name:'Dance floor opens',mine:false},
-  {time:'9:45',name:'Cake cutting (off to the side)',mine:false},
-  {time:'10:30',name:'Late-night snack',mine:false,tag:'DJ'},
+  {time:'6:20',name:'Arrive, meet Melanie',mine:true,tag:'Meet',note:'She walks you through the timeline. Ask the dinner-sequencing question while you\'re with her.'},
+  {time:'6:30',name:'Doors &amp; bar open',mine:false,note:'Nothing for you.'},
+  {time:'7:10',name:'Couple arrives',mine:false,note:'Nothing for you yet.'},
+  {time:'7:15',name:'Grand Entrance → first dance → father/daughter',mine:true,tag:'Announce',note:'Confirm with Melanie first (lighting + photographers). Announce them as "Mr. &amp; Mrs. Wright." Stay at the podium after the first dance to invite the father/daughter up.'},
+  {time:'7:20',name:'Intro + housekeeping',mine:true,tag:'Speak',note:'Welcome everyone, introduce the couple, read the housekeeping points.'},
+  {time:'7:30',name:'Dinner',mine:true,tag:'Announce',note:'Announce only after Melanie\'s go-ahead. Staff send tables to the buffet <span class="em">(pending her reply)</span>; then you sit and eat.'},
+  {time:'8:30',name:'Break',mine:false,note:'Staff-driven — nothing for you. Melanie runs it.'},
+  {time:'8:45',name:'Speeches — Cristian &amp; Shawn',mine:true,tag:'Introduce',note:'Introduce Cristian (Man of Honor), then Shawn (Best Man). Check with Melanie first.'},
+  {time:'9:15',name:'Break',mine:false,note:'Staff-driven — nothing for you.'},
+  {time:'9:30',name:'Dance floor opens',mine:false,note:'Party time starts — Melanie takes the mic off the podium. Your speaking role is basically done.'},
+  {time:'9:45',name:'Cake cutting',mine:false,note:'Kevin &amp; Sabrina cut off to the side. No announcement needed.'},
+  {time:'10:30',name:'Late-night snack',mine:false,tag:'DJ',note:'The DJ announces this, not you.'},
   {time:'1:30',name:'Last call',mine:false},
   {time:'1:45',name:'Bar closes',mine:false},
   {time:'2:00',name:'Venue closes',mine:false}
 ];
 
 const hk=[
-  {id:'h1',name:'Fire exits — sides &amp; back of the room',must:'safety'},
-  {id:'h2',name:'No outside alcohol; drinks stay inside (liquor license)',must:'license'},
-  {id:'h3',name:'Last call 1:30, bar closes 1:45',must:'time'},
-  {id:'h4',name:'The bar is open — drinks are on Kevin &amp; Sabrina'},
-  {id:'h5',name:'Water, coffee &amp; tea at the back'},
-  {id:'h6',name:'Bathrooms in the foyer'},
+  {id:'h1',name:'Fire exits — sides &amp; back of the room'},
+  {id:'h2',name:'Water, coffee &amp; tea at the back — help yourselves'},
+  {id:'h3',name:'Bathrooms in the foyer where you came in'},
+  {id:'h4',name:'The bar is open — drinks are on Kevin &amp; Sabrina tonight'},
+  {id:'h5',name:'No outside alcohol; drinks stay inside (liquor license)'},
+  {id:'h6',name:'Last call 1:30, bar closes 1:45'},
   {id:'h7',name:'Song requests: sheets by the DJ stairs, drop in the basket (loft off-limits)'},
   {id:'h8',name:'Dietary restriction on your RSVP? Tell a Cornerstone staffer at the buffet'}
 ];
@@ -335,8 +369,7 @@ const jobsState=loadState('jobs');
 const hkState=loadState('hk');
 
 function renderJobs(){
-  const el=document.getElementById('jobsList');
-  el.innerHTML=jobs.map(j=>`
+  document.getElementById('jobsList').innerHTML=jobs.map(j=>`
     <div class="citem ${jobsState[j.id]?'checked':''}" onclick="toggle('jobs','${j.id}')">
       <div class="cb">${CHECK_SVG}</div>
       <div class="citem-body">
@@ -348,23 +381,22 @@ function renderJobs(){
   updateCount('jobs');
 }
 function renderHk(){
-  const el=document.getElementById('hkList');
-  el.innerHTML=hk.map(h=>`
+  document.getElementById('hkList').innerHTML=hk.map(h=>`
     <div class="citem ${hkState[h.id]?'checked':''}" onclick="toggle('hk','${h.id}')">
       <div class="cb">${CHECK_SVG}</div>
-      <div class="citem-body">
-        <div class="citem-name">${h.name}${h.must?`<span class="mh-badge">must hit</span>`:''}</div>
-      </div>
+      <div class="citem-body"><div class="citem-name">${h.name}</div></div>
     </div>`).join('');
   updateCount('hk');
 }
 function renderSchedule(){
-  const el=document.getElementById('schedule');
-  el.innerHTML=schedule.map(s=>`
+  document.getElementById('schedule').innerHTML=schedule.map(s=>`
     <div class="tlrow ${s.mine?'mine':''}">
       <span class="tltime">${s.time}</span>
       <span class="tldot"></span>
-      <span class="tlname">${s.name}</span>
+      <div class="tlmain">
+        <div class="tlname">${s.name}</div>
+        ${s.note?`<div class="tlnote">${s.note}</div>`:''}
+      </div>
       <span class="tltag">${s.mine?(s.tag||'You'):(s.tag||'—')}</span>
     </div>`).join('');
 }
