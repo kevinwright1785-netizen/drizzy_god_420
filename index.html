@@ -279,7 +279,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
     <section class="section">
       <div class="section-head">
         <h2 class="section-title">Housekeeping</h2>
-        <div class="cprogress"><span class="mono" id="hkCount">0/8</span> said</div>
+        <div class="cprogress"><span class="mono" id="hkCount">0/7</span> said</div>
       </div>
       <p class="section-sub">Your 7:20 moment. Read through all of these in your own words — no need to recite them. This is the venue's own order. A natural opener: <em>"Before we eat, a few quick housekeeping things…"</em></p>
       <div class="clist" id="hkList"></div>
@@ -355,11 +355,10 @@ const hk=[
   {id:'h1',name:'Fire exits — sides &amp; back of the room'},
   {id:'h2',name:'Water, coffee &amp; tea at the back — help yourselves'},
   {id:'h3',name:'Bathrooms in the foyer where you came in'},
-  {id:'h4',name:'The bar is open — drinks are on Kevin &amp; Sabrina tonight'},
+  {id:'h4',name:'It\'s an open bar tonight. Last call 1:30, bar closes 1:45'},
   {id:'h5',name:'No outside alcohol; drinks stay inside (liquor license)'},
-  {id:'h6',name:'Last call 1:30, bar closes 1:45'},
-  {id:'h7',name:'Song requests: sheets by the DJ stairs, drop in the basket (loft off-limits)'},
-  {id:'h8',name:'Dietary restriction on your RSVP? Tell a Cornerstone staffer at the buffet'}
+  {id:'h6',name:'Song requests: sheets by the DJ stairs, drop in the basket (loft off-limits)'},
+  {id:'h7',name:'Dietary restriction on your RSVP? Tell a Cornerstone staffer at the buffet'}
 ];
 
 function loadState(key){try{return JSON.parse(localStorage.getItem('sk_mc_'+key)||'{}');}catch(e){return {};}}
