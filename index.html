@@ -158,11 +158,20 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
 [data-theme="dark"] .tlnote .em{color:var(--gold);}
 .tltag{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-4);flex-shrink:0;padding-top:2px;}
 .tlrow.mine .tltag{color:var(--sage);}
+.tlchev{width:14px;height:14px;color:var(--sage);flex-shrink:0;align-self:center;opacity:.7;transition:transform var(--transition),opacity var(--transition);}
+.tlchev-spacer{width:14px;flex-shrink:0;}
+.tlrow.linkable{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.tlrow.linkable:hover{background:rgba(74,124,89,0.13);}
+[data-theme="dark"] .tlrow.linkable:hover{background:rgba(114,184,138,0.13);}
+.tlrow.linkable:hover .tlchev{opacity:1;transform:translateX(2px);}
+.tlrow.linkable:active{background:rgba(74,124,89,0.18);}
+@keyframes flashHl{0%{background:var(--sage-soft);box-shadow:inset 0 0 0 2px var(--sage);}65%{background:var(--sage-soft);box-shadow:inset 0 0 0 2px var(--sage);}100%{background:transparent;box-shadow:inset 0 0 0 2px transparent;}}
+.citem.flash{animation:flashHl 1.9s ease;}
 
 /* STATUS */
 .status{border:1px solid var(--border);border-left:3px solid var(--sage-2);border-radius:var(--radius-md);background:var(--bg-elev);padding:14px 16px;box-shadow:var(--shadow-sm);}
 .status-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
-.status-label .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2.6s ease infinite;}
+.status-label .dot{width:6px;height:6px;border-radius:50%;background:var(--sage);}
 .status-body{font-size:12.5px;color:var(--text-2);line-height:1.55;}
 .status-body .em{font-style:italic;color:var(--text-3);}
 
@@ -213,7 +222,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
         <div class="hero-sub">S&amp;K Wedding · Cornerstone Theatre · July 13, 2026</div>
       </div>
       <div class="hero-stat">
-        <span class="hero-stat-val">5</span>
+        <span class="hero-stat-val">6</span>
         <span class="hero-stat-lbl">Your cues</span>
       </div>
     </div>
@@ -234,7 +243,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
     <section class="section">
       <div class="section-head"><h2 class="section-title">Full night schedule</h2></div>
       <div class="tlhead">
-        <span class="key"><span class="keydot"></span>Green rows are your cues.</span> Everything else runs itself — the note tells you who's handling it.
+        <span class="key"><span class="keydot"></span>Green rows are your cues</span> — tap one for the full detail. Everything else runs itself.
       </div>
       <div class="tl" id="schedule"></div>
     </section>
@@ -267,9 +276,9 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
     <section class="section">
       <div class="section-head">
         <h2 class="section-title">Your jobs tonight</h2>
-        <div class="cprogress"><span class="mono" id="jobsCount">0/5</span> done</div>
+        <div class="cprogress"><span class="mono" id="jobsCount">0/6</span> done</div>
       </div>
-      <p class="section-sub">Five moments — that's the whole night. Tap a circle to check one off as you go. Everything else, you're a guest.</p>
+      <p class="section-sub">Six moments — that's the whole night. Tap a circle to check one off as you go. Everything else, you're a guest.</p>
       <div class="clist" id="jobsList"></div>
       <div style="display:flex;justify-content:flex-end;margin-top:8px;">
         <button class="reset-btn" onclick="resetList('jobs')">Reset</button>
@@ -289,10 +298,10 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--text);font-size
     </section>
 
     <section class="section">
-      <div class="section-head"><h2 class="section-title">One thing pending</h2></div>
+      <div class="section-head"><h2 class="section-title">How the buffet works</h2><span class="section-note">Confirmed with Mel</span></div>
       <div class="status">
-        <div class="status-label"><span class="dot"></span>Dinner sequencing</div>
-        <div class="status-body">Kevin has emailed Melanie asking whether her staff can handle sending the tables to the buffet — Drake still makes the "dinner's served" announcement. <span class="em">Awaiting her reply.</span> If yes, Drake's free to sit with his table for the whole dinner.</div>
+        <div class="status-label"><span class="dot"></span>Dinner &amp; buffet flow</div>
+        <div class="status-body">Mel's team will call each table to the buffet — but you handle the start and the end. <strong>Announce dinner, send the first table up, and ask everyone else to wait to be called</strong> (this keeps the line from jamming). Once all tables have been through, you make the <strong>"seconds" announcement</strong>. In between, you're free to eat.</div>
       </div>
     </section>
 
@@ -326,22 +335,24 @@ function switchTab(tab){
 const CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
 const jobs=[
-  {id:'j1',time:'6:20 pm',name:'Arrive &amp; meet Melanie',detail:'She and the wedding coordinator walk you through the timeline. <strong>Ask the dinner-sequencing question</strong> while you\'re with her.'},
+  {id:'j1',time:'6:20 pm',name:'Arrive &amp; meet Melanie',detail:'She and the wedding coordinator walk you through the timeline. Good moment to confirm the buffet plan with her — you send the first table, she calls the rest.'},
   {id:'j2',time:'7:15 pm',name:'Announce the Grand Entrance',detail:'<strong>Confirm with Melanie first</strong> — she sets the dancefloor lighting and alerts the photographers. Then announce <strong>Kevin &amp; Sabrina</strong> as <strong>"Mr. &amp; Mrs. Wright"</strong> (no wedding party — just them). They go straight into their first dance. <strong>Stay at the podium afterward</strong> and invite the <strong>father/daughter</strong> up for their dance.'},
   {id:'j3',time:'7:20 pm',name:'Intro + housekeeping',detail:'Your main talking moment (~2–3 min). Welcome everyone, introduce the couple, then read through the housekeeping points below in your own words.'},
-  {id:'j4',time:'7:30 pm',name:'Announce dinner',detail:'<strong>Only after</strong> Melanie gives the go-ahead. Staff should handle sending tables to the buffet <span class="em">(pending her reply)</span> — so you announce dinner\'s served and then sit down.'},
+  {id:'j4',time:'7:30 pm',name:'Announce dinner + send the first table',detail:'<strong>Only after</strong> Melanie gives the go-ahead. Announce dinner\'s served, <strong>send the first table up</strong> yourself, and <strong>ask everyone else to wait</strong> for Melanie\'s team to call their table (keeps the buffet line from jamming). Then you\'re free to sit and eat — her staff calls the rest.'},
+  {id:'jS',time:'After buffet',name:'"Seconds" announcement',detail:'Once all the tables have been through the buffet, let guests know they\'re welcome to go back up for seconds. No fixed time — Melanie will cue you when everyone\'s been through.'},
   {id:'j5',time:'8:45 pm',name:'Introduce the speeches',detail:'Two speakers, in order: <strong>Cristian</strong> (Man of Honor), then <strong>Shawn</strong> (Best Man). Check with Melanie first.'}
 ];
 
 const schedule=[
-  {time:'6:20',name:'Arrive, meet Melanie',mine:true,tag:'Meet',note:'She walks you through the timeline. Ask the dinner-sequencing question while you\'re with her.'},
+  {time:'6:20',name:'Arrive, meet Melanie',mine:true,tag:'Meet',target:'j1',note:'She walks you through the timeline. Good moment to confirm the buffet plan — you send the first table, she calls the rest.'},
   {time:'6:30',name:'Doors &amp; bar open',mine:false,note:'Nothing for you.'},
   {time:'7:10',name:'Couple arrives',mine:false,note:'Nothing for you yet.'},
-  {time:'7:15',name:'Grand Entrance → first dance → father/daughter',mine:true,tag:'Announce',note:'Confirm with Melanie first (lighting + photographers). Announce them as "Mr. &amp; Mrs. Wright." Stay at the podium after the first dance to invite the father/daughter up.'},
-  {time:'7:20',name:'Intro + housekeeping',mine:true,tag:'Speak',note:'Welcome everyone, introduce the couple, read the housekeeping points.'},
-  {time:'7:30',name:'Dinner',mine:true,tag:'Announce',note:'Announce only after Melanie\'s go-ahead. Staff send tables to the buffet <span class="em">(pending her reply)</span>; then you sit and eat.'},
+  {time:'7:15',name:'Grand Entrance → first dance → father/daughter',mine:true,tag:'Announce',target:'j2',note:'Confirm with Melanie first (lighting + photographers). Announce them as "Mr. &amp; Mrs. Wright." Stay at the podium after the first dance to invite the father/daughter up.'},
+  {time:'7:20',name:'Intro + housekeeping',mine:true,tag:'Speak',target:'j3',note:'Welcome everyone, introduce the couple, read the housekeeping points.'},
+  {time:'7:30',name:'Dinner',mine:true,tag:'Announce',target:'j4',note:'After Melanie\'s go-ahead: announce dinner, send the FIRST table up, and ask everyone else to wait for her team to call their table. Then you sit and eat.'},
+  {time:'After',name:'"Seconds" announcement',mine:true,tag:'Announce',target:'jS',note:'Once all tables have been through the buffet, tell guests they can go back for seconds. Melanie cues you.'},
   {time:'8:30',name:'Break',mine:false,note:'Staff-driven — nothing for you. Melanie runs it.'},
-  {time:'8:45',name:'Speeches — Cristian &amp; Shawn',mine:true,tag:'Introduce',note:'Introduce Cristian (Man of Honor), then Shawn (Best Man). Check with Melanie first.'},
+  {time:'8:45',name:'Speeches — Cristian &amp; Shawn',mine:true,tag:'Introduce',target:'j5',note:'Introduce Cristian (Man of Honor), then Shawn (Best Man). Check with Melanie first.'},
   {time:'9:15',name:'Break',mine:false,note:'Staff-driven — nothing for you.'},
   {time:'9:30',name:'Dance floor opens',mine:false,note:'Party time starts — Melanie takes the mic off the podium. Your speaking role is basically done.'},
   {time:'9:45',name:'Cake cutting',mine:false,note:'Kevin &amp; Sabrina cut off to the side. No announcement needed.'},
@@ -369,7 +380,7 @@ const hkState=loadState('hk');
 
 function renderJobs(){
   document.getElementById('jobsList').innerHTML=jobs.map(j=>`
-    <div class="citem ${jobsState[j.id]?'checked':''}" onclick="toggle('jobs','${j.id}')">
+    <div class="citem ${jobsState[j.id]?'checked':''}" id="guide-${j.id}" onclick="toggle('jobs','${j.id}')">
       <div class="cb">${CHECK_SVG}</div>
       <div class="citem-body">
         <div class="citem-time">${j.time}</div>
@@ -388,8 +399,12 @@ function renderHk(){
   updateCount('hk');
 }
 function renderSchedule(){
-  document.getElementById('schedule').innerHTML=schedule.map(s=>`
-    <div class="tlrow ${s.mine?'mine':''}">
+  document.getElementById('schedule').innerHTML=schedule.map(s=>{
+    const linkable=s.mine&&s.target;
+    const click=linkable?`onclick="goToJob('${s.target}')"`:'';
+    const chev=linkable?`<svg class="tlchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`:'<span class="tlchev-spacer"></span>';
+    return `
+    <div class="tlrow ${s.mine?'mine':''} ${linkable?'linkable':''}" ${click}>
       <span class="tltime">${s.time}</span>
       <span class="tldot"></span>
       <div class="tlmain">
@@ -397,7 +412,22 @@ function renderSchedule(){
         ${s.note?`<div class="tlnote">${s.note}</div>`:''}
       </div>
       <span class="tltag">${s.mine?(s.tag||'You'):(s.tag||'—')}</span>
-    </div>`).join('');
+      ${chev}
+    </div>`;
+  }).join('');
+}
+function goToJob(jobId){
+  switchTab('guide');
+  setTimeout(()=>{
+    const el=document.getElementById('guide-'+jobId);
+    if(!el)return;
+    const y=el.getBoundingClientRect().top+window.pageYOffset-104;
+    window.scrollTo({top:y,behavior:'smooth'});
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    setTimeout(()=>el.classList.remove('flash'),1900);
+  },70);
 }
 function toggle(list,id){
   const state=list==='jobs'?jobsState:hkState;
